@@ -1,0 +1,536 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hmu}{\widehat{\mu}}
+\newcommand{\Hb}{\mathrm{H}}
+\newcommand{\Ib}{\mathrm{I}}
+
+\title[Almost collinear triples]{Almost collinear triples in nearly full grids\\ and in multiscale structured point sets}
+\author{Yuheng Song}
+\address{University of Waterloo, Waterloo, Ontario, Canada}
+\email{ysong4099@gmail.com}
+\subjclass[2020]{52C10, 11K38, 42A16}
+\keywords{Motzkin--Schmidt problem, Heilbronn triangle problem, almost collinear points, irregularities of distribution, entropy}
+
+\begin{document}
+
+\begin{abstract}
+For a finite set $P$ of $n$ points in the unit square let $w(P)$ be the smallest width of a strip containing three points of $P$. A question of Motzkin and of W.~M.~Schmidt asks whether $n\,w(P)\to 0$ uniformly; the trivial bound is $n\,w(P)=O(1)$, and no general improvement is known. Beck proved $n\,w(P)=O((\log n)^{-1/9})$ when $P$ has exactly one point in each cell of an $m\times m$ grid, $n=m^2$. We prove three results. First, Beck's bound survives the removal of up to $B\,m^{3/2}(\log m)^{1/6}$ points from such a configuration, with a constant of order $1+B^{4/3}$; by localization this gives a criterion for arbitrary sets containing a nearly full sub-grid. Second, if the projection of $P$ to some integer direction carries Fourier energy $S$ on harmonics up to a threshold of order $n$, then $n\,w(P)=O(1/S)$. Third, combining this criterion with an entropy--energy inequality, we show that $n\,w(P)=O(1/\log n)$ whenever the base-$4$ digit blocks of a uniformly random point of $P$ have an entropy deficit of one bit at a positive proportion of the first $\frac12\log_8 n$ scales, or have one bit of mutual information at a fixed gap at that many scales. An explicit example shows that the second condition is strictly weaker.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+For a finite set $P\subset[0,1]^2$ with $\abs{P}=n\ge 3$, let
+\[
+  w(P)=\inf\{\,b>0:\ \text{some open strip of width } b \text{ contains three distinct points of } P\,\},
+\]
+where a strip of width $b$ is a set $\{x\in\R^2: a<u\cdot x<a+b\}$ with $u$ a unit vector. Projecting $P$ to the horizontal axis shows $w(P)\le 2/(n-2)$ (Lemma~\ref{lem:window} below), so $n\,w(P)=O(1)$. The following question was raised by Motzkin and, independently, by W.~M.~Schmidt \cite{Sch72}; see Beck \cite{Be90}.
+
+\begin{conjecture}[Motzkin--Schmidt]\label{conj:MS}
+$\displaystyle\sup_{\abs{P}=n} n\,w(P)\longrightarrow 0$ as $n\to\infty$.
+\end{conjecture}
+
+The problem is a strengthening of Heilbronn's triangle problem. If a triangle has area $A$ and longest side $D\le\sqrt2$, the narrowest strip containing it has width equal to its smallest altitude $2A/D\ge\sqrt2\,A$. Hence $w(P)\ge \sqrt2\,\Delta(P)$, where $\Delta(P)$ is the least area of a triangle with vertices in $P$. Conjecture~\ref{conj:MS} therefore implies Roth's theorem $\Delta(P)=o(1/n)$ \cite{Ro51}, and the lower bound $\Delta(P)\gg (\log n)/n^2$ for suitable $P$ due to Koml\'os, Pintz and Szemer\'edi \cite{KPS82} gives $\sup_{\abs P=n}w(P)\gg(\log n)/n^2$. For Heilbronn's problem the upper bound has been improved many times \cite{Sch72,Ro72,KPS81}, most recently to $n^{-7/6+o(1)}$ by Cohen, Pohoata and Zakharov \cite{CPZ23,CPZ25}. None of these arguments applies to strips. A small triangle may come from three points that are merely \emph{close together}, whereas a thin strip needs three points that are nearly collinear over a \emph{long} distance. The density-increment and incidence methods exploit the former. As far as we know, no bound of the form $n\,w(P)=o(1)$ is known for general sets; see the discussion in \cite[\S1]{CPZ23} and Steinerberger's problem list \cite{St-problems}, which also explains a connection with well-distributed great circles on $\mathbb S^2$ \cite{St16}.
+
+The main positive result is due to Beck \cite{Be90}. If $n=m^2$ and $P$ has exactly one point in each cell of the $m\times m$ grid (the points may lie anywhere in their cells), then
+\begin{equation}\label{eq:beck}
+  n\,w(P)=O\big((\log n)^{-1/9}\big).
+\end{equation}
+In a 2002 seminar abstract \cite{Be02} Beck announced a bound of order $(\log n)^{-1/10}$ for $n\,w(P)$ for \emph{arbitrary} $n$-point sets. To our knowledge no proof has appeared, and we do not use this announcement anywhere.
+
+This paper gives sufficient conditions for $n\,w(P)\to0$ of two different kinds. Theorem~\ref{thm:grid} and Corollary~\ref{cor:local} show that Beck's estimate is robust: it tolerates a large number of empty cells. Theorems~\ref{thm:fourier}, \ref{thm:entropy} and \ref{thm:mutual} cover sets that are \emph{non-uniform at many scales}, measured through the Fourier coefficients of a single projection or through the entropy of digit blocks. For such sets the rate $O(1/\log n)$ is much better than \eqref{eq:beck}.
+
+\subsection{Nearly full grids}
+Fix an integer $m\ge2$. The \emph{$m$-grid} of an axis-parallel square $Q=z+[0,s]^2$ is its partition into $m^2$ congruent squares, using the intervals $[z_i+ks/m,\,z_i+(k+1)s/m)$ for $0\le k<m-1$ and the closed interval for $k=m-1$ in each coordinate. A cell is \emph{empty} if it contains no point of $P$. Put
+\[
+  \Phi(m)=m^{3/2}(\log m)^{1/6}.
+\]
+
+\begin{theorem}\label{thm:grid}
+There is an absolute constant $C_0>0$ with the following property. For every $B>0$ there is $m_0(B)$ such that, whenever $m\ge m_0(B)$ and $P\subset[0,1]^2$ has at most one point in each cell of the $m$-grid of $[0,1]^2$ and at most $B\,\Phi(m)$ empty cells,
+\[
+  w(P)\le \frac{C_0\max\{1,B^{4/3}\}}{m^2(\log m)^{1/9}}.
+\]
+\end{theorem}
+
+The case $B\to0$ (no empty cells) is Beck's theorem \eqref{eq:beck}. The exponent $3/2$ comes from comparing the main term of Beck's method, which counts $\asymp m$ occupied cells in each of $K\approx m(\log m)^{1/3}$ long thin rectangles, with the loss caused by empty cells. Using the angular separation of the rectangles, we bound this loss by $E^{2/3}(mK^2)^{1/3}$ through a third-moment estimate (Lemma~\ref{lem:loss}). Because the points need only be representatives of occupied cells, Theorem~\ref{thm:grid} localizes.
+
+\begin{corollary}\label{cor:local}
+Let $P\subset[0,1]^2$ be a finite set with $n$ points, let $Q\subset[0,1]^2$ be an axis-parallel square of side $s$, and suppose that at most $B\Phi(m)$ cells of the $m$-grid of $Q$ are empty, where $m\ge m_0(B)$. Cells may contain any number of points. Then
+\[
+  n\,w(P)\le C_0\max\{1,B^{4/3}\}\,\frac{n s}{m^2(\log m)^{1/9}}.
+\]
+In particular, if at most $B\Phi(m)$ cells of the $m$-grid of $[0,1]^2$ with $m=\lfloor\sqrt n\rfloor$ are empty, then $n\,w(P)\le C_B(\log n)^{-1/9}$.
+\end{corollary}
+
+\subsection{A Fourier criterion and multiscale structure}
+Write $\e(x)=\exp(-2\pi i x)$ and, for a finite set $P$ of $n$ points,
+\[
+  \hmu(\xi)=\frac1n\sum_{p\in P}\e(\xi\cdot p)\qquad(\xi\in\R^2).
+\]
+For $v=(v_1,v_2)\in\Z^2\setminus\{0\}$ put $d_v=\abs{v_1}+\abs{v_2}+2$, and let $\alpha=(2/\pi)^4$.
+
+\begin{theorem}\label{thm:fourier}
+Let $v\in\Z^2\setminus\{0\}$, let $R\ge1$ be an integer, let $\mathcal R\subset\{1,\dots,R\}$ and put $S=\sum_{r\in\mathcal R}\abs{\hmu(rv)}^2$. If $n(1+\alpha S)\ge 8Rd_v$, then
+\[
+  n\,w(P)\le \frac{8d_v}{\norm{v}_2\,(1+\alpha S)}\le\frac{32}{1+\alpha S}.
+\]
+\end{theorem}
+
+This criterion is elementary (the proof takes half a page), but it is efficient: a single direction $v$ and its harmonics $rv$ suffice. We feed it with information about digit blocks. For $x\in\R$ let $\{x\}=x-\lfloor x\rfloor$. For $p\in[0,1]^2$ and integers $j\ge0$, $u\ge1$ define the base-$4$ block
+\[
+  X^{(u)}_j(p)=\big\lfloor 4^u\{4^jp\}\big\rfloor\in\{0,\dots,4^u-1\}^2,
+\]
+with $\{\cdot\}$ and $\lfloor\cdot\rfloor$ taken coordinatewise. Thus $X^{(u)}_j$ records the digits in positions $j+1,\dots,j+u$ of both coordinates. Let $p$ be chosen uniformly from $P$, and let $\Hb$ and $\Ib$ denote Shannon entropy and mutual information in bits. Since $X^{(u)}_j$ takes at most $16^u$ values, $\Hb(X^{(u)}_j)\le 4u$.
+
+\begin{theorem}\label{thm:entropy}
+Let $L\ge1$ and $J\ge0$ be integers with $2^{14}4^{J+L}\le n$, and let
+\[
+  G=\{\,0\le j\le J:\ \Hb(X^{(L)}_j)\le 4L-1\,\}.
+\]
+Then $n\,w(P)\le 32/(1+c_1\abs{G}\,16^{-L})$ with $c_1=\alpha\,2^{-30}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:mutual}
+Let $L\ge1$, $J\ge0$ and $h_{\max}\ge L$ be integers with $2^{15}4^{J+L+h_{\max}}\le n$. Let $G\subset\{0,\dots,J\}$ and suppose that each $j\in G$ has a gap $h_j\in[L,h_{\max}]$ with $\Ib\big(X^{(L)}_j;X^{(L)}_{j+h_j}\big)\ge1$. If $H$ is the number of distinct gaps $h_j$, then
+\[
+  n\,w(P)\le\frac{32}{1+c_2\abs{G}/(H\cdot256^{L})},\qquad c_2=\alpha\,2^{-50}.
+\]
+\end{theorem}
+
+Let $T=\lfloor\log_8 n\rfloor$. Taking $J=\lfloor T/2\rfloor$ and $h_{\max}=\lfloor T/4\rfloor$, the hypotheses $2^{14}4^{J+L}\le n$ and $2^{15}4^{J+L+h_{\max}}\le n$ hold for $L\le T/4-8$. This gives the following consequences.
+
+\begin{corollary}\label{cor:rates}
+Fix $\gamma>0$ and an integer $L\ge1$, and let $T=\lfloor\log_8n\rfloor$ be large.
+\begin{enumerate}[label=(\roman*)]
+\item If $\Hb(X^{(L)}_j)\le 4L-1$ for at least $\gamma T$ integers $0\le j\le T/2$, then $n\,w(P)=O_{\gamma,L}(1/\log n)$.
+\item If for at least $\gamma T$ integers $0\le j\le T/2$ there is a gap $h_j\in[L,T/4]$ with $\Ib(X^{(L)}_j;X^{(L)}_{j+h_j})\ge1$, and the number of distinct gaps is $H$, then $n\,w(P)=O_{\gamma,L}(H/\log n)$. In particular $n\,w(P)\to0$ whenever $H=o(\log n)$.
+\end{enumerate}
+\end{corollary}
+
+The hypothesis of Theorem~\ref{thm:mutual} is genuinely weaker than that of Theorem~\ref{thm:entropy}.
+
+\begin{proposition}\label{prop:example}
+For every integer $T\ge 24$ there is a set $P\subset(0,1)^2$ of $n=8^T$ points, no three collinear, and an integer $h$ with $1\le h\le T/4$, such that for every $0\le j\le T/2$
+\begin{enumerate}[label=(\alph*)]
+\item $\Hb(X^{(u)}_j)=4u$ for every $1\le u\le h$, so Theorem~\ref{thm:entropy} does not apply with any $L\le h$;
+\item $\Ib(X^{(1)}_j;X^{(1)}_{j+h})=1$.
+\end{enumerate}
+Consequently Theorem~\ref{thm:mutual} (with $L=1$, $H=1$) gives $n\,w(P)=O(1/\log n)$.
+\end{proposition}
+
+\subsection{Discussion}
+The two families of results probe opposite ends of the problem. Theorem~\ref{thm:grid} needs near-complete occupancy at a single scale. Theorems~\ref{thm:entropy} and \ref{thm:mutual} need detectable non-uniformity at a positive proportion of scales. Neither covers everything, and some natural sets are covered by neither. A uniformly random $n$-point set has roughly $n/\e$ empty cells in the $\sqrt n$-grid, and its digit blocks are close to uniform at every scale. Such sets satisfy Conjecture~\ref{conj:MS} for elementary probabilistic reasons, but not through our theorems. In \S\ref{sec:remarks} we record an example showing that a positive proportion of empty cells can coexist with uniformly small Fourier coefficients, and we formulate some open questions.
+
+\subsection*{Organization}
+Section~\ref{sec:windows} contains the elementary reduction from strips to projection windows and the proof of Corollary~\ref{cor:local}. Section~\ref{sec:grid} proves Theorem~\ref{thm:grid}, following the architecture of Beck's proof \cite{Be90} and supplying the modifications needed for empty cells in full. Section~\ref{sec:fourier} proves Theorem~\ref{thm:fourier}, Section~\ref{sec:entropy} proves Theorems~\ref{thm:entropy} and \ref{thm:mutual} and Corollary~\ref{cor:rates}, and Section~\ref{sec:example} proves Proposition~\ref{prop:example}. No attempt has been made to optimize constants.
+
+\section{Strips and projection windows}\label{sec:windows}
+
+\begin{lemma}\label{lem:window}
+Let $u$ be a unit vector and suppose $k\ge3$ distinct points of $P$ have projections $u\cdot p$ in a closed interval of length $H$. Then for every $b>2H/(k-2)$ some open strip of width $b$ with normal $u$ contains three of these points. In particular $w(P)\le 2H/(k-2)$.
+\end{lemma}
+
+\begin{proof}
+Order the projections as $t_1\le\dots\le t_k$. The $k-2$ nonnegative numbers $t_{i+2}-t_i$ sum to $t_k+t_{k-1}-t_1-t_2\le 2H$, so some $t_{i+2}-t_i\le2H/(k-2)<b$. An open strip of width $b$ with normal $u$ centred at $(t_i+t_{i+2})/2$ contains the three corresponding points.
+\end{proof}
+
+\begin{lemma}\label{lem:dist}
+If no open strip of width $\omega$ contains three points of $P$, then $\dist(X_3,\ell(X_1,X_2))\ge\omega$ for all distinct $X_1,X_2,X_3\in P$, where $\ell(X_1,X_2)$ is the line through $X_1,X_2$.
+\end{lemma}
+
+\begin{proof}
+If the distance were $d<\omega$, the projections of $X_1,X_2,X_3$ to a unit normal of $\ell(X_1,X_2)$ would span an interval of length $d<\omega$, and an open strip of width $\omega$ would contain all three points.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:local} assuming Theorem~\ref{thm:grid}]
+Choose one point of $P$ in each nonempty cell of the $m$-grid of $Q=z+[0,s]^2$ and apply the similarity $y=(x-z)/s$. The images of the chosen points have at most one point in each cell of the $m$-grid of $[0,1]^2$, and the number of empty cells is unchanged. By Theorem~\ref{thm:grid}, for every $b>C_0\max\{1,B^{4/3}\}/(m^2(\log m)^{1/9})$ some open strip $\{a<u\cdot y<a+b\}$ contains three images. Its preimage $\{sa+u\cdot z<u\cdot x<s(a+b)+u\cdot z\}$ is an open strip of width $sb$ containing three points of $P$. This proves the first statement. For the second, take $Q=[0,1]^2$, $s=1$ and $m=\lfloor\sqrt n\rfloor$, so that $n\le 4m^2$ and $\log m\ge\frac13\log n$ for large $n$.
+\end{proof}
+
+\section{Nearly full grids: proof of Theorem~\ref{thm:grid}}\label{sec:grid}
+
+We follow the architecture of Beck's proof of \eqref{eq:beck} in \cite[\S\S2--3]{Be90}. The proof is a comparison $2\langle F,G\rangle\le\norm F_2^2+\norm G_2^2$ between a function $F$ built from small disks around the points and a function $G$ built from rectangles that are known to avoid those disks. Three steps require changes when cells may be empty: the selection of the generating pairs (Lemma~\ref{lem:pairs}), the existence of a third point in a sector (Lemma~\ref{lem:rect}), and the count of occupied cells in the rectangles, where the new ingredient is Lemma~\ref{lem:loss}. For the reader's convenience we give the complete argument.
+
+\subsection{Set-up}
+Let $N=m^2$ and rescale by the factor $N$ (``Beck coordinates''). The square becomes $Q_0=[0,N]^2$, its grid cells have side $m$, and $P$ has $N-E$ points, at most one per cell, where $E$ is the number of empty cells. All constants $c,C,c_1,\dots$ below are absolute, and $X\lesssim Y$ means $X\le CY$. Throughout, $m$ is larger than a suitable absolute constant, and
+\begin{equation}\label{eq:Esmall}
+  E\le c_g m^2,\qquad c_g=2^{-16}.
+\end{equation}
+Fix $0<\omega\le1$ and assume that
+\begin{equation}\label{eq:noStrip}
+  \text{no open strip of width $\omega$ contains three points of $P$.}
+\end{equation}
+We will derive incompatible lower and upper bounds for a parameter $K$ when $\omega=A(\log m)^{-1/9}$ with $A$ large. For unoriented lines we write $d_\pi(\theta,\theta')\in[0,\pi/2]$ for the angle between directions $\theta,\theta'$ modulo $\pi$. For points $X\ne Y$, $S(X,Y)$ denotes the closed strip of width $2m$ centred on $\ell(X,Y)$.
+
+\subsection{Selection of generating pairs}
+
+\begin{lemma}\label{lem:pairs}
+Assume \eqref{eq:Esmall} and \eqref{eq:noStrip}. There are $K$ pairs $(A_k,B_k)$ of points of $P$, with all $2K$ points distinct, such that $A_k,B_k\in[N/3,2N/3]^2$, $\abs{A_k-B_k}<3m$,
+\begin{equation}\label{eq:Klower}
+  K\ge c_p\min\{m\omega^3\log m,\ m\omega^{3/2}(\log m)^{1/2}\},
+\end{equation}
+and, writing $\theta_k$ for the direction of $A_kB_k$ and $S_k=S(A_k,B_k)$,
+\begin{equation}\label{eq:sep}
+  k\ne l,\ S_k\cap S_l\cap Q_0\ne\emptyset\ \Longrightarrow\ d_\pi(\theta_k,\theta_l)>1/m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Candidate pairs.} The central square $[N/3,2N/3]^2$ contains at least $m/3-2$ consecutive whole grid intervals in each coordinate. Grouping them in tens, we obtain at least $m^2/1600$ pairwise disjoint blocks of $10\times10$ cells. In each block consider the first two cells of the first row. When both are occupied, call the point $P_i$ of the first cell an \emph{anchor} and pair it with the point $\widetilde P_i$ of the second cell. Each empty cell spoils at most one block, so the number $M$ of candidate pairs satisfies $M\ge m^2/1600-E\ge m^2/3200$. Each pair has length at most $\sqrt5\,m<3m$, and distinct anchors differ by at least $9m$ in one coordinate, so $\abs{P_i-P_j}>6m$.
+
+\emph{A local count.} Fix a direction $\theta$ and a strip $\Sigma$ of width $m$ and direction $\theta$. Let $q$ be the number of candidate pairs whose anchor lies in $\Sigma$ and whose direction is within $\omega/(6m)$ of $\theta$. We claim
+\begin{equation}\label{eq:localcount}
+  q\le C_1\max\Big\{\frac{m}{\omega^2\log m},\ \frac{m}{(\omega\log m)^{1/2}}\Big\}.
+\end{equation}
+We may assume $q\ge2$. Let $P_1,\dots,P_q$ be the anchors and let $x_i,y_i$ be their coordinates along $\theta$ and normal to it. Then all $y_i$ lie in an interval of length $m$.
+
+\smallskip
+\noindent\emph{Step 1 (Beck's Lemma 2).} There is an index $\ell$ such that
+\begin{equation}\label{eq:becklemma2}
+  \sum_{i\ne\ell}\frac1{w_i}\ge c_1\,\frac qm\log q,\qquad w_i=\max\{\abs{y_i-y_\ell},m/q\}.
+\end{equation}
+Indeed, order the $y_i$ increasingly. For $1\le h\le q/2$, telescoping gives $\sum_{j=1}^{q-h}\max\{y_{j+h}-y_j,m/q\}\le hm+m$. By Cauchy--Schwarz, $\sum_{j}\max\{y_{j+h}-y_j,m/q\}^{-1}\ge (q-h)^2/((h+1)m)\ge q^2/(4(h+1)m)$. Summing over $h\le q/2$ gives $\gg q^2\log q/m$, with each unordered pair of anchors counted at most once. Averaging over $\ell$ proves \eqref{eq:becklemma2}.
+
+\smallskip
+\noindent\emph{Step 2 (removing near anchors).} Since $\abs{y_i-y_j}\le m$ and $\abs{P_i-P_j}>6m$, we have $\abs{x_i-x_j}>\sqrt{35}\,m$. Hence, in any set of anchors other than $P_\ell$, the $r$-th nearest to $P_\ell$ is at distance at least $\sqrt{35}\,rm/2$. Put $h_{\max}=\lfloor\log_2q\rfloor+1$ and split the indices $i\ne\ell$ into classes $\mathcal C_h=\{i:2^{h-1}m/q\le w_i<2^hm/q\}$, $1\le h\le h_{\max}$. From $\mathcal C_h$ discard the $\lfloor c_12^{h-2}(\log q)/h_{\max}\rfloor$ anchors nearest to $P_\ell$. The discarded weight $\sum 1/w_i$ is at most $\frac{c_1}{2h_{\max}}\frac qm\log q$ per class, hence at most half of \eqref{eq:becklemma2} in total. The set $I^*$ of surviving indices therefore satisfies
+\begin{equation}\label{eq:survivors}
+  \sum_{i\in I^*}\frac1{w_i}\ge \frac{c_1}{2}\,\frac qm\log q.
+\end{equation}
+Since $(\log q)/h_{\max}\ge\frac12\log2$, a survivor $i\in\mathcal C_h$ has rank at least $\max\{1,c2^h\}$ among the anchors of its class ordered by distance to $P_\ell$. Hence $r_i:=\abs{P_i-P_\ell}\ge\frac{\sqrt{35}}2\max\{1,c2^h\}m\ge c_22^hm$. As $w_i<2^hm/q$, this gives $r_i\ge c_2\,q\,w_i$.
+
+\smallskip
+\noindent\emph{Step 3 (angles).} Let $\gamma_i=d_\pi(\theta,\theta(P_\ell,P_i))$. For $i\in I^*$, $\sin\gamma_i=\abs{y_i-y_\ell}/r_i\le w_i/r_i\le 1/(c_2q)$. On the other hand, by Lemma~\ref{lem:dist} applied to $(P_\ell,P_i,\widetilde P_\ell)$, the direction of the pair $(P_\ell,\widetilde P_\ell)$, whose length is $<3m$, makes an angle greater than $\omega/(3m)$ with $\ell(P_\ell,P_i)$. Since that direction is within $\omega/(6m)$ of $\theta$, we get $\gamma_i>\omega/(6m)$.
+
+\smallskip
+\noindent\emph{Step 4 (disjoint sectors).} Let $W_i$ be the double sector with vertex $P_\ell$, axis $\ell(P_\ell,P_i)$ and half-angle $\omega/(2r_i)$. By Lemma~\ref{lem:dist} applied to $(P_\ell,P_i,P_j)$, the angle between the axes of $W_i$ and $W_j$ is at least $\max\{\omega/r_i,\omega/r_j\}$, so the $W_i$ have disjoint interiors. Let $\Omega$ be the intersection of $Q_0$ with the strip of width $3m$ having the same centre line as $\Sigma$; then $\abs\Omega\le 3\sqrt2\,mN\lesssim m^3$. Since $r_i>6m$ and $\gamma_i>\omega/(6m)$, the half-angle of $W_i$ is less than $\gamma_i/2$. Put $r_{\rm seg}=c\,m/\max\{\gamma_i,1/m\}\le cN$ with $c\le 1/3$ small. A segment of length $r_{\rm seg}$ from $P_\ell$ inside $W_i$ stays in $Q_0$, because $P_\ell$ lies in the central square, and moves at most $1.5\,\gamma_ir_{\rm seg}\le 1.5\,cm$ in the direction normal to $\theta$. It therefore stays in $\Omega$. Hence
+\[
+  \abs{W_i\cap\Omega}\ge \frac{\omega}{2r_i}r_{\rm seg}^2\gtrsim \frac{\omega m^2}{r_i\max\{\gamma_i,1/m\}^2}\gtrsim\frac{\omega m^2}{w_i}\cdot\frac{\gamma_i}{\max\{\gamma_i,1/m\}^2},
+\]
+using $1/r_i\ge \sin\gamma_i/w_i$. By Step 3, the last factor is at least $c_3\min\{\omega m,q\}$: it is $1/\gamma_i\gg q$ if $\gamma_i\ge1/m$, and $m^2\gamma_i>\omega m/6$ otherwise. Summing over $I^*$ and using \eqref{eq:survivors},
+\[
+  \omega\,m\,q\,\min\{\omega m,q\}\log q\lesssim\abs\Omega\lesssim m^3.
+\]
+If the minimum is $\omega m$, this gives $q\log q\lesssim m/\omega^2$. If it is $q$, it gives $q^2\log q\lesssim m^2/\omega$. When $q\ge\sqrt m$ we have $\log q\ge\frac12\log m$, and \eqref{eq:localcount} follows. When $q<\sqrt m$, \eqref{eq:localcount} holds trivially because $\omega\le1$.
+
+\emph{Greedy selection.} Let $q^*$ be the supremum of $q$ over all strips $\Sigma$ and directions $\theta$, so that $q^*$ is bounded by the right side of \eqref{eq:localcount}. Select a candidate $i$. Then remove it, together with every remaining candidate $j$ with $d_\pi(\theta_i,\theta_j)\le1/m$ whose strip $S(P_j,\widetilde P_j)$ meets $S(P_i,\widetilde P_i)$ inside $Q_0$, and repeat. To count the removed candidates, divide the arc of directions within $1/m$ of $\theta_i$ into $n_{\rm arc}=\lceil12/\omega\rceil$ subarcs of length at most $\omega/(6m)$. Let $\varphi$ be the midpoint of one subarc and $\nu_\varphi$ a unit normal to $\varphi$. If $j$ is removed and its direction lies in this subarc, pick $X\in S(P_i,\widetilde P_i)\cap S(P_j,\widetilde P_j)\cap Q_0$. For $s\in\{i,j\}$ the point $X$ is within $m$ of the centre line of pair $s$, $\abs{P_s-X}\le\sqrt2N$, and the direction of $s$ is within $1/m$ of $\varphi$. Hence $\abs{(P_s-X)\cdot\nu_\varphi}\le(1+\sqrt2)m$ and $\abs{(P_j-P_i)\cdot\nu_\varphi}<5m$. Ten strips of width $m$ and direction $\varphi$ thus contain all such anchors, and at most $10\,n_{\rm arc}\,q^*$ candidates are removed per step. Therefore
+\[
+  K\ge\frac{M}{10\,n_{\rm arc}\,q^*}\gtrsim \frac{m^2\omega}{q^*}\gtrsim\min\{m\omega^3\log m,\ m\omega^{3/2}(\log m)^{1/2}\}.
+\]
+The removal rule gives \eqref{eq:sep}. Since the candidate pairs come from disjoint blocks, all endpoints are distinct.
+\end{proof}
+
+\begin{remark}
+The second term in \eqref{eq:localcount} is $m/(\omega\log m)^{1/2}$, as forced by the case $q^2\log q\lesssim m^2/\omega$. This is the form that yields the exponent $3/2$ of $\omega$ in \eqref{eq:Klower}.
+\end{remark}
+
+\subsection{Rectangles avoiding the disks}
+Put $\rho=m\omega/100$ and $F=\sum_{p\in P}\mathbf 1_{D(p,\rho)}$, where $D(p,\rho)$ is the open disk of radius $\rho$ about $p$.
+
+\begin{lemma}\label{lem:rect}
+For each pair $(A_k,B_k)$ of Lemma~\ref{lem:pairs} there are two concentric rectangles with axis $\ell(A_k,B_k)$, centre $C_k$ and common half-length $L_k\asymp N$: a wide one $R^*_k(1)$ of width $2m$ and a narrow one $R^{**}_k(1)$ of width $\rho$. For $s\in[1/4,1]$ let $R^*_k(s)$ and $R^{**}_k(s)$ be the concentric rectangles with the same widths and half-length $sL_k$. Then $R^{**}_k(s)\subset R^*_k(s)\subset R^*_k(1)\subset Q_0$, $R^*_k(1)\subset S_k$, and
+\begin{equation}\label{eq:avoid}
+  D(p,\rho)\cap R^{**}_k(s)=\emptyset\qquad(p\in P,\ 1/4\le s\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $d_0=\abs{A_k-B_k}$. First, $d_0>2\omega$. The open sector at $A_k$ with axis towards $B_k$, half-angle $\pi/6$ and radius $N/8$ lies in $Q_0$. It contains a disk of radius $N/64$, hence an axis-parallel square of side $N/64$, hence at least $(m/64-2)^2\ge2^{-14}m^2$ whole cells. Since $E+2<2^{-14}m^2$ by \eqref{eq:Esmall}, one of these cells is occupied by some $Z\in P\setminus\{A_k,B_k\}$. Lemma~\ref{lem:dist} gives $\omega\le\dist(B_k,\ell(A_k,Z))<d_0\sin(\pi/6)$.
+
+Take the midpoint of $A_kB_k$ as origin, with coordinates $u$ along $A_kB_k$ and $v$ normal to it. If $Z=(u,v)\in P\setminus\{A_k,B_k\}$ and $u\ge0$, Lemma~\ref{lem:dist} gives $d_0\abs v=\abs{Z-A_k}\dist(B_k,\ell(A_k,Z))\ge\omega\abs{Z-A_k}$, whence $\abs v\ge\omega(\abs u+d_0/2)/\sqrt{d_0^2-\omega^2}$. The case $u\le0$ is symmetric. So no point of $P$ other than $A_k,B_k$ lies in
+\[
+  \mathcal T_k=\big\{(u,v):\abs v<\omega(\abs u+d_0/2)/\sqrt{d_0^2-\omega^2}\big\}.
+\]
+Put $a_0=\frac{3\rho}2\sqrt{d_0^2-\omega^2}/\omega-d_0/2$. Then $\{\abs u>a_0,\ \abs v\le3\rho/2\}\subset\mathcal T_k$. Moreover $d_0/2<a_0<3md_0/200<9N/200$ for large $m$, using $\sqrt{d_0^2-\omega^2}\ge\frac{\sqrt3}2d_0$. Let $\widetilde Q$ be the square with the same centre as $Q_0$, side $2N/3$ and sides parallel to the $u,v$ axes. Its circumradius $\sqrt2N/3$ is less than $N/2$, so $\widetilde Q\subset Q_0$. The midpoint of $A_kB_k$ is within $\sqrt2N/6$ of the centre, so the axis is at distance at least $(1/3-\sqrt2/6)N\gg N$ from the two sides of $\widetilde Q$ parallel to it. Hence the part of $\{\abs u>a_0,\abs v<3\rho/2\}$ inside $\widetilde Q$ consists of two rectangles, and the longer one, $R'$, has length at least $N/3-a_0\gg N$. Shrink $R'$ by $\rho$ at both ends and use the resulting end lines to define $R^*_k(1)$ (width $2m$) and $R^{**}_k(1)$ (width $\rho$). Since $m\le(1/3-\sqrt2/6)N$, we have $R^*_k(1)\subset\widetilde Q\subset Q_0$. The open $\rho$-neighbourhood of $R^{**}_k(s)$ lies in the interior of $R'$, which contains no point of $P$: the generating points have $\abs u=d_0/2<a_0$, and the other points avoid $\mathcal T_k$. This proves \eqref{eq:avoid}.
+\end{proof}
+
+For $\delta>0$ and parameters $\alpha_k\in I:=[1/2,1]$ to be chosen later, define
+\begin{equation}\label{eq:G}
+  g_k(s,X)=\mathbf 1_{R^*_k(s)}(X)-\frac{2m}{\rho}\mathbf 1_{R^{**}_k(s)}(X),\qquad G(X)=\delta\sum_{k=1}^K\int_Ig_k(\alpha_kt,X)\,dt.
+\end{equation}
+
+\subsection{The lower bound for \texorpdfstring{$\langle F,G\rangle$}{<F,G>}}
+
+\begin{lemma}[Whole cells in a thin rectangle]\label{lem:cells}
+There are absolute constants $c_4,C_5>0$ such that all but at most $C_5m$ of the rectangles $R^*_k(1/4)$ contain at least $c_4m$ whole grid cells.
+\end{lemma}
+
+\begin{proof}
+Divide Beck coordinates by $m$. Cells become unit squares, $Q_0=[0,m]^2$, and $R^*_k(1/4)$ has width $2$ and length $\asymp m$. After a reflection and possibly swapping the axes, the centre line is $y=\sigma x+a$ with $0\le\sigma\le1$. A unit cell with centre $(x_j,n+\frac12)$, $x_j=j+\frac12$, lies in the strip of width $2$ about this line if and only if
+\[
+  \abs{n+\tfrac12-(\sigma x_j+a)}+\tfrac{1+\sigma}2\le\sqrt{1+\sigma^2}.
+\]
+Since $\min_{0\le\sigma\le1}(\sqrt{1+\sigma^2}-\frac{1+\sigma}2)=\frac{\sqrt3-1}2>\frac13$, such an $n$ exists whenever $\sigma x_j+a-\frac12$ lies within $1/3$ of an integer, that is, whenever the residue $\sigma x_j+a-\frac12\bmod1$ lies in a fixed closed arc $\mathcal F$ of length $2/3$. Call such columns favourable. The chosen cell is then within distance $2$ of the point $(x_j,\sigma x_j+a)$ of the axis. So after trimming the centre segment by $2$ at each end, its horizontal projection still contains $n_x\ge c_xm$ consecutive half-integers $x_j$, and each favourable one supplies a whole cell inside $R^*_k(1/4)$.
+
+Put $\eta=\min\{\sigma,1-\sigma\}$. From one column to the next the residue moves monotonically by $\eta$ around the circle. If $\eta\le1/18$, split the columns into blocks of $\lceil1/\eta\rceil$ consecutive columns. In each block the residues form an arithmetic progression with gap $\eta$ and total length at least $1-\eta$, so at least $\frac2{3\eta}-3\ge\frac1{2\eta}\ge\frac13\lceil1/\eta\rceil$ of them lie in $\mathcal F$. If moreover $n_x\ge4/\eta$, at least half of the columns lie in full blocks and at least $n_x/6$ columns are favourable. If $1/18<\eta\le1/2$, a monotone walk with step $\eta$ cannot stay in the complementary arc of length $1/3$ for $8$ consecutive steps, so at least $\lfloor n_x/8\rfloor$ columns are favourable. Call $R^*_k$ \emph{exceptional} if $\eta<4/(c_xm)$. Every non-exceptional rectangle then contains at least $c_4m$ whole cells.
+
+Exceptional directions lie within $O(1/m)$ of the horizontal, the vertical or a diagonal. Cover them by $O(1)$ arcs of angular diameter at most $1/m$. By \eqref{eq:sep}, and since $R^*_k(1)\subset S_k\cap Q_0$, the rectangles $R^*_k(1)$ with directions in one arc are pairwise disjoint. Each has area $\gg m^3$ in Beck coordinates, and $\abs{Q_0}=m^4$. Hence there are $O(m)$ exceptional rectangles.
+\end{proof}
+
+\begin{lemma}[Loss from empty cells]\label{lem:loss}
+Let $\mathcal E$ be the number of pairs $(k,V)$ such that $V$ is an empty cell contained in $R^*_k(1)$. Then $\mathcal E\le C_6\,E^{2/3}m^{1/3}K^{2/3}$.
+\end{lemma}
+
+\begin{proof}
+Work again in unit-cell coordinates, so that each $R_k:=R^*_k(1)$ has width $2$ and length at most $\sqrt2m$. Let $d=\sum_k\mathbf 1_{R_k}$ and let $\mathcal H$ be the union of the empty cells, so $\abs{\mathcal H}=E$. By H\"older's inequality, $\mathcal E\le\int_{\mathcal H}d\le E^{2/3}(\int d^3)^{1/3}$, so it suffices to show $\int d^3\lesssim mK^2$. Suppose $d(X)=r\ge8$. By \eqref{eq:sep}, the directions of the $r$ rectangles through $X$ are pairwise more than $1/m$ apart. Hence each of them makes an angle greater than $r/(8m)$ with at least $r/2$ of the others, and
+\[
+  r^3\lesssim m\sum_{i<j:\,X\in R_i\cap R_j}\sin\gamma_{ij},\qquad\gamma_{ij}=d_\pi(\theta_i,\theta_j).
+\]
+For $r<8$ we use $r^3\le64r$. Two strips of width $2$ meeting at angle $\gamma>0$ intersect in a parallelogram of area $4/\sin\gamma$, so integrating gives $\int d^3\le64\int d+Cm\cdot 4\binom K2\lesssim mK+mK^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+There are absolute constants $D_*,\tau,c_8>0$ such that, if $K\ge D_*m$ and $E\le\tau m\sqrt K$, then for every choice of $(\alpha_k)\in I^K$,
+\[
+  \langle F,G\rangle\ge c_8\,\delta\,K m^3\omega^2.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:avoid}, $F$ vanishes on every $R^{**}_k(s)$, $s\in[1/4,1]$, so the negative parts of $g_k$ contribute nothing. Since $\alpha_kt\ge1/4$ and $F\ge0$,
+\[
+  \langle F,G\rangle\ge\frac\delta2\sum_k\int_{R^*_k(1/4)}F.
+\]
+If a whole occupied cell lies in $R^*_k(1/4)$, its point $p$ is at distance at least $m/2\ge\rho$ from two adjacent sides of the cell, so a quarter of $D(p,\rho)$ lies in that cell. Each such cell therefore contributes at least $\pi\rho^2/4$. By Lemmas~\ref{lem:cells} and \ref{lem:loss}, the number of pairs ($k$, whole occupied cell in $R^*_k(1/4)$) is at least
+\[
+  c_4m(K-C_5m)-C_6E^{2/3}m^{1/3}K^{2/3}\ge mK\big(c_4-c_4C_5/D_*-C_6\tau^{2/3}\big)\ge\tfrac{c_4}2mK
+\]
+for $D_*$ large and $\tau$ small. Since $\rho=m\omega/100$, the claim follows.
+\end{proof}
+
+\subsection{The upper bound for \texorpdfstring{$\norm G_2$}{||G||}}
+
+\begin{lemma}\label{lem:upper}
+There is a choice of $(\alpha_k)\in I^K$ with $\norm G_2^2\le C_7\,\delta^2Km^3/\omega$.
+\end{lemma}
+
+\begin{proof}
+Write $R_k=R^*_k(1)$ and $\gamma_{kl}=d_\pi(\theta_k,\theta_l)$.
+
+\emph{Counting by angle.} For an integer $b\ge1$ let $\mathcal L(k;b)$ be the set of $l\ne k$ with $R_k\cap R_l\ne\emptyset$ and $b/m\le\gamma_{kl}<(b+1)/m$. By \eqref{eq:sep} every $l$ with $R_l\cap R_k\ne\emptyset$ lies in some $\mathcal L(k;b)$. Split $\mathcal L(k;b)$ according to the sign of the angular displacement from $\theta_k$. The rectangles in each half have directions within $1/m$ of each other, so they are pairwise disjoint by \eqref{eq:sep}. They lie in a strip of width $2m+2L_l\sin\gamma_{kl}\lesssim bm$ about the axis of $R_k$, whose intersection with $Q_0$ has area $\lesssim bm^3$, and each has area $\asymp m^3$. Hence $\#\mathcal L(k;b)\lesssim b$.
+
+\emph{One cross term.} For $\alpha,\beta\in I$ let $B_{kl}(\alpha,\beta)=\int_I\int g_k(\alpha t,X)g_l(\beta t,X)\,dX\,dt$, and let $\Pi=S_k\cap S_l$, a parallelogram of diameter $\lesssim m/\sin\gamma_{kl}$. Let $x_r,y_r$ be the longitudinal and normal coordinates relative to $C_r$ ($r=k,l$), and put
+\[
+  f(y)=\mathbf 1_{\{\abs y\le m\}}-\frac{2m}\rho\mathbf 1_{\{\abs y\le\rho/2\}},
+\]
+so that $g_r(s,X)=f(y_r(X))\mathbf 1_{\{\abs{x_r(X)}\le sL_r\}}$ and $\int f=0$. The map $X\mapsto(y_k,y_l)$ takes $\Pi$ onto $[-m,m]^2$ with Jacobian $\sin\gamma_{kl}$. Hence
+\begin{equation}\label{eq:affine}
+  \int_\Pi f(y_k)f(y_l)\psi(X)\,dX=0\quad\text{for every affine function }\psi.
+\end{equation}
+Let $J_r=\{\abs{x_r(X)}/L_r:X\in\Pi\}$, an interval of length $\lesssim1/(m\sin\gamma_{kl})\lesssim1/b$. If $\alpha t\notin J_k$ and $\beta t\notin J_l$, both longitudinal indicators are constant on $\Pi$ and the spatial integral vanishes by \eqref{eq:affine}. The exceptional $t$ have measure $\lesssim1/(m\sin\gamma_{kl})$. Since the spatial integral is at most $\norm f_1^2/\sin\gamma_{kl}=16m^2/\sin\gamma_{kl}$ in absolute value,
+\begin{equation}\label{eq:Bkl}
+  \abs{B_{kl}(\alpha,\beta)}\lesssim\frac m{\sin^2\gamma_{kl}}\lesssim\frac{m^3}{b^2}.
+\end{equation}
+
+\emph{Cancellation.} Integrating first in $t$, with $T_r(X)=\abs{x_r(X)}/(\alpha_rL_r)$, $\alpha_k=\alpha$ and $\alpha_l=\beta$, we get
+\[
+  B_{kl}(\alpha,\beta)=\int_\Pi f(y_k)f(y_l)\big[1-\max\{\tfrac12,T_k,T_l\}\big]_+\,dX.
+\]
+Let $\mathsf E_{\rm end}$ be the event that $T_k(\Pi)$ or $T_l(\Pi)$ contains $1/2$ or $1$, and $\mathsf E_{\rm ov}$ the event that $T_k(\Pi)\cap T_l(\Pi)\cap(\frac12,1)\ne\emptyset$. Outside these events each interval $T_r(\Pi)$ lies in $[0,\frac12)$, in $(1,\infty)$, or in $(\frac12,1)$, and if both lie in $(\frac12,1)$ they are disjoint. In every case the bracket is either constant on $\Pi$ or equal to $1-T_r$ for some $r$ with $T_r(\Pi)\subset(\frac12,1)$. In the latter case $x_r$ has constant sign on the convex set $\Pi$, so $T_r$ is affine there. By \eqref{eq:affine}, $B_{kl}=0$ outside $\mathsf E_{\rm end}\cup\mathsf E_{\rm ov}$.
+
+Choose the $\alpha_k$ independently and uniformly from $I$. Since $T_r(\Pi)\ni t_0$ if and only if $\alpha_rt_0\in J_r$, we get $\Pr(\mathsf E_{\rm end})\lesssim1/b$. For fixed $\alpha$, the event $\mathsf E_{\rm ov}$ forces $\beta=u/t$ with $t\in(J_k/\alpha)\cap(\frac12,1)$ and $u=\beta t\in J_l\cap[0,1]$. Since $t\ge1/2$ and $u\le1$, these values of $\beta$ lie in an interval of length $\lesssim1/b$, so $\Pr(\mathsf E_{\rm ov})\lesssim1/b$. With \eqref{eq:Bkl} we get $\mathbb E\abs{B_{kl}}\lesssim m^3/b^3$, and therefore
+\[
+  \mathbb E\sum_{k\ne l}\abs{B_{kl}(\alpha_k,\alpha_l)}\lesssim\sum_k\sum_{b\ge1}b\cdot\frac{m^3}{b^3}\lesssim Km^3.
+\]
+Fix $(\alpha_k)$ with $\sum_{k\ne l}\abs{B_{kl}(\alpha_k,\alpha_l)}\lesssim Km^3$.
+
+\emph{Conclusion.} By Cauchy--Schwarz in $t$ (recall $\abs I=1/2$),
+\[
+  \norm G_2^2\le\frac{\delta^2}2\Big(\sum_k\int_I\norm{g_k(\alpha_kt,\cdot)}_2^2\,dt+\sum_{k\ne l}B_{kl}(\alpha_k,\alpha_l)\Big).
+\]
+A direct computation gives $\norm{g_k(s,\cdot)}_2^2=2sL_k(4m^2/\rho-2m)\lesssim m^3/\omega$. Since $\omega\le1$, the claim follows.
+\end{proof}
+
+\subsection{Conclusion of the proof}
+Since $2\rho<m$, each disk $D(p,\rho)$ meets at most four cells, so $F\le4$ and $\norm F_2^2\le4\int F\lesssim N\rho^2\lesssim m^4\omega^2$. Suppose $K\ge D_*m$ and $E\le\tau m\sqrt K$. With the parameters of Lemma~\ref{lem:upper}, the inequality $2\langle F,G\rangle\le\norm F_2^2+\norm G_2^2$ and Lemma~\ref{lem:lower} give
+\[
+  \delta K\lesssim m+\delta^2K/\omega^3.
+\]
+Taking $\delta=(m\omega^3/K)^{1/2}$ yields
+\begin{equation}\label{eq:Kupper}
+  K\le C_u\,m/\omega^3.
+\end{equation}
+Now let $\Lambda=\log m$ and $\omega=A\Lambda^{-1/9}$ with $A\ge1$. For $\omega\le 1$, \eqref{eq:Klower} gives
+\[
+  K\ge c_p\min\{A^3m\Lambda^{2/3},A^{3/2}m\Lambda^{1/3}\}=c_pA^{3/2}m\Lambda^{1/3},
+\]
+so that $K/m\ge c_pA^{3/2}\Lambda^{1/3}$ and $m\sqrt K\ge\sqrt{c_p}A^{3/4}\Phi(m)$. On the other hand, \eqref{eq:Kupper} gives $K\le C_uA^{-3}m\Lambda^{1/3}$.
+
+Fix $A_0\ge1$ with $c_pA_0^{9/2}>C_u$ and $\tau\sqrt{c_p}A_0^{3/4}\ge1$. Given $B>0$, put $A=A_0\max\{1,B^{4/3}\}$, so that $\tau\sqrt{c_p}A^{3/4}\Phi(m)\ge B\Phi(m)$. Choose $m_0(B)$ such that for $m\ge m_0(B)$ the absolute largeness assumptions hold, together with $B\Phi(m)\le c_gm^2$, $A\Lambda^{-1/9}\le1$ and $c_pA^{3/2}\Lambda^{1/3}\ge D_*$. If $E\le B\Phi(m)$ and \eqref{eq:noStrip} held with $\omega=A\Lambda^{-1/9}$, then both conditions of Lemma~\ref{lem:lower} would hold. The two bounds on $K$ would then give $c_pA^{9/2}\le C_u$, a contradiction. Hence some open strip of width $A(\log m)^{-1/9}$ in Beck coordinates contains three points. Dividing by $N=m^2$ proves Theorem~\ref{thm:grid} with $C_0=A_0$. \qed
+
+\section{The Fourier criterion: proof of Theorem~\ref{thm:fourier}}\label{sec:fourier}
+
+Let $\nu$ be the pushforward of $\mu=n^{-1}\sum_{p\in P}\delta_p$ under $y\mapsto v\cdot y\bmod1$ on $\T=\R/\Z$, so that $\widehat\nu(r)=\hmu(rv)$ for $r\in\Z$. Let $\eta=1/(2R)$ and let $\phi$ be the $1$-periodization of $\eta^{-1}(1-\abs x/\eta)_+$. Then $\phi\ge0$, $\int_\T\phi=1$, $\max\phi=2R$, $\phi$ is supported on an arc of length $1/R$, and $\widehat\phi(l)=\big(\tfrac{\sin(\pi l\eta)}{\pi l\eta}\big)^2\ge(2/\pi)^2$ for $\abs l\le R$. The function $f=\nu*\phi$ is nonnegative with $\int f=1$, so by Parseval
+\[
+  \max f\ge\int_\T f^2=\sum_{l\in\Z}\abs{\widehat\nu(l)}^2\widehat\phi(l)^2\ge1+\alpha\sum_{r\in\mathcal R}\abs{\hmu(rv)}^2=1+\alpha S.
+\]
+Since $f(x)\le2R\,\nu(\{y:\norm{x-y}_\T\le\eta\})$, some closed arc $\mathcal A$ of length $1/R$ satisfies $\nu(\mathcal A)\ge(1+\alpha S)/(2R)$. That is, at least $n(1+\alpha S)/(2R)$ points $p\in P$ have $v\cdot p\bmod1\in\mathcal A$. The real numbers $v\cdot p$ lie in an interval of length at most $\abs{v_1}+\abs{v_2}$, which meets at most $d_v$ of the integer translates of a lift of $\mathcal A$. Hence one translate contains $k\ge n(1+\alpha S)/(2Rd_v)\ge4$ of the values $v\cdot p$. Projecting to the unit normal $v/\norm v_2$, these $k$ points lie in an interval of length $H=1/(R\norm v_2)$. Lemma~\ref{lem:window} gives
+\[
+  w(P)\le\frac{2H}{k-2}\le\frac{4H}k\le\frac{8d_v}{\norm v_2\,n(1+\alpha S)}.
+\]
+Finally $d_v\le\sqrt2\norm v_2+2\le4\norm v_2$. \qed
+
+\begin{remark}
+The same argument applied to the points of $P$ in a square $Q$ of side $s$, rescaled to $[0,1]^2$, gives a local version: if $Q$ contains $N_Q$ points whose rescaled measure $\mu_Q$ satisfies the hypotheses with $N_Q$ in place of $n$, then $n\,w(P)\le 8d_v\,ns/(\norm v_2N_Q(1+\alpha S))$.
+\end{remark}
+
+\section{Entropy deficits: proofs of Theorems~\ref{thm:entropy} and \ref{thm:mutual}}\label{sec:entropy}
+
+\begin{lemma}[Entropy deficit forces energy]\label{lem:entropy}
+Let $1\le d\le4$ and $s\ge1$ be integers, let $\nu$ be a probability measure on $\T^d$, and let $(p_B)$ be its masses on the $s^d$ standard half-open cells of side $1/s$. If $\Hb((p_B))\le d\log_2s-1$, then
+\[
+  \sum_{k\in\Z^d,\ 0<\norm k_\infty<512s}\abs{\widehat\nu(k)}^2\ge\frac1{768},\qquad\widehat\nu(k)=\int\e(k\cdot x)\,d\nu(x).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A=s^d\sum_Bp_B^2$. By Jensen's inequality applied to $\log_2$ with weights $p_B$, $1\le\sum_{p_B>0}p_B\log_2(s^dp_B)\le\log_2A$, so $A\ge2$. Let $\eta=1/(32s)$, let $B^+$ be the closed cell obtained by extending $B$ by $\eta$ at both ends in each coordinate, and let $W=s^d\sum_Bp_B\mathbf 1_{B^+}$. With $\lambda$ Haar measure, $\lambda(B^+)=a_d s^{-d}$ where $a_d=(17/16)^d<3/2$. Each point lies in at most $2^d$ sets $B^+$, so pointwise Cauchy--Schwarz gives
+\[
+  \int W\,d\lambda=a_d,\qquad\norm W_2^2\le2^da_dA\le24A.
+\]
+Let $F_K(t)=K^{-1}\abs{\sum_{b=0}^{K-1}e^{2\pi ibt}}^2$ be the Fej\'er kernel with $K=512s$. It is nonnegative with integral one and frequencies $\abs k<K$, and from $\abs{\sin\pi t}\ge2\norm t_\T$ its mass outside $\{\norm t_\T\le\eta\}$ is at most $1/(2K\eta)=1/32$. Put $\psi=W*F_K^{\otimes d}$. If $x\in B$, then $x-y\in B^+$ whenever all coordinates of $y$ are within $\eta$ of $0$, so $\psi(x)\ge(1-d/32)s^dp_B\ge\frac78s^dp_B$. Hence
+\[
+  \Delta:=\int\psi\,d\nu-\int\psi\,d\lambda\ge\tfrac78A-\tfrac32\ge\tfrac A8.
+\]
+The function $\psi$ is a trigonometric polynomial with frequencies in $\norm k_\infty<K$ and $\norm\psi_2\le\norm W_2$. Its zero mode cancels in $\Delta$, so Cauchy--Schwarz and Parseval give $\Delta^2\le24A\sum_{0<\norm k_\infty<K}\abs{\widehat\nu(k)}^2$. Therefore the sum is at least $A/1536\ge1/768$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+For $j\ge0$ let $\nu_j$ be the pushforward of $\mu$ under $p\mapsto\{4^jp\}\in\T^2$. For $k\in\Z^2$ the integer translations do not affect phases, so $\widehat{\nu_j}(k)=\hmu(4^jk)$. The cells of side $4^{-L}$ in $\T^2$ correspond exactly to the values of $X^{(L)}_j$. Hence for $j\in G$, Lemma~\ref{lem:entropy} with $d=2$, $s=4^L$ gives $\sum_{k\in\mathcal K}\abs{\hmu(4^jk)}^2\ge1/768$, where $\mathcal K=\{k\in\Z^2:0<\norm k_\infty<512\cdot4^L\}$ has fewer than $2^{20}16^L$ elements. Summing over $j\in G$ and choosing the best $k\in\mathcal K$, we find a fixed $k$ with
+\[
+  S:=\sum_{j\in G}\abs{\hmu(4^jk)}^2\ge2^{-30}\abs G\,16^{-L}.
+\]
+Write $k=gv$ with $g=\gcd(\abs{k_1},\abs{k_2})$, so that $v$ is primitive and the harmonics $r_j=g4^j$ ($j\in G$) are distinct positive integers at most $R=g4^J$. Since $d_v\le4\norm v_\infty$,
+\[
+  8Rd_v\le32\cdot4^J\norm k_\infty<2^{14}4^{J+L}\le n.
+\]
+Theorem~\ref{thm:fourier} now gives $n\,w(P)\le32/(1+\alpha S)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mutual}]
+Let $K=512\cdot4^L$. Fix a gap $h\in[L,h_{\max}]$, put $q=4^h$, and let $j$ be a start with $\Ib(X^{(L)}_j;X^{(L)}_{j+h})\ge1$. Then
+\[
+  \Hb(X^{(L)}_j,X^{(L)}_{j+h})\le\Hb(X^{(L)}_j)+\Hb(X^{(L)}_{j+h})-1\le8L-1.
+\]
+We construct a set $\mathcal W_h\subset\Z^2\setminus\{0\}$, depending only on $h$ and $L$, such that
+\begin{equation}\label{eq:Wh}
+  \#\mathcal W_h\le2^{40}256^L,\qquad\max_{w\in\mathcal W_h}\norm w_\infty<2^{10}4^{L+h},\qquad\sum_{w\in\mathcal W_h}\abs{\hmu(4^jw)}^2\ge\frac1{768}.
+\end{equation}
+
+\emph{Long gaps, $q\ge2K$.} Let $\nu_j$ be the pushforward of $\mu$ under $p\mapsto(\{4^jp\},\{4^{j+h}p\})\in\T^4$. Its cell masses at side $4^{-L}$ are the joint law of $(X^{(L)}_j,X^{(L)}_{j+h})$, and $\widehat{\nu_j}(a,b)=\hmu(4^j(a+qb))$ for $a,b\in\Z^2$. Lemma~\ref{lem:entropy} with $d=4$, $s=4^L$ applies. On the band $\norm{(a,b)}_\infty<K$ the map $(a,b)\mapsto a+qb$ is injective, because $\norm{a-a'}_\infty\le2K-2<q$, and only $(0,0)$ maps to $0$. Let $\mathcal W_h$ be the image of the band minus the origin. Then $\#\mathcal W_h<(2K)^4=2^{40}256^L$ and $\norm{a+qb}_\infty<2Kq=2^{10}4^{L+h}$.
+
+\emph{Short gaps, $q<2K$, that is, $L\le h\le L+4$.} The block $X^{(h+L)}_j$ determines and is determined by $X^{(L)}_j$, the $h-L$ middle digit pairs, and $X^{(L)}_{j+h}$. Hence $\Hb(X^{(h+L)}_j)\le8L-1+4(h-L)=4(h+L)-1$. Lemma~\ref{lem:entropy} with $d=2$, $s=4^{h+L}$, applied to the pushforward of $\mu$ under $p\mapsto\{4^jp\}$, gives \eqref{eq:Wh} with $\mathcal W_h=\{w:0<\norm w_\infty<512\cdot4^{h+L}\}$, which has at most $(2^{10}4^{2L+4})^2\le2^{40}256^L$ elements.
+
+Now choose a gap $h$ shared by at least $\abs G/H$ starts, sum \eqref{eq:Wh} over these starts, and choose the best $w\in\mathcal W_h$. This gives
+\[
+  S:=\sum_{j\in G:\,h_j=h}\abs{\hmu(4^jw)}^2\ge\frac{\abs G}{768\,H\,2^{40}256^L}\ge2^{-50}\frac{\abs G}{H\,256^L}.
+\]
+Writing $w=gv$ with $v$ primitive and $r_j=g4^j$, we get $8Rd_v\le32\cdot4^J\norm w_\infty<2^{15}4^{J+L+h}\le n$, and Theorem~\ref{thm:fourier} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rates}]
+With $J=\lfloor T/2\rfloor$, $h_{\max}=\lfloor T/4\rfloor$ and $L\le T/4-8$ we have
+\[
+  2^{15}4^{J+L+h_{\max}}\le2^{15+2L}2^{3T/2}\le8^T\le n.
+\] Theorems~\ref{thm:entropy} and \ref{thm:mutual} give $n\,w(P)\le32/(1+c\gamma T)$ and $n\,w(P)\le32H/(H+c\gamma T)$ respectively, with $c=c(L)>0$. Finally $T\asymp\log n$.
+\end{proof}
+
+\section{An example: proof of Proposition~\ref{prop:example}}\label{sec:example}
+
+Let $b=\lfloor T/12\rfloor\ge2$, $h=3b\le T/4$ and $D=T-b$. Take independent uniform bits $a_1,\dots,a_h$ and $b_i,c_i,d_i$ for $1\le i\le D$, and set $a_{i+h}=c_i$ for $1\le i\le D-h$. Consider the planar base-$4$ address of depth $D$ whose $i$-th digit pair is $(2a_i+b_i,\,2c_i+d_i)$. Every free bit can be read off from the address, so there are exactly $2^{3D+h}=8^T$ addresses, and a uniformly random address corresponds to uniformly random free bits. Choose one point in the open interior of each addressed cell of side $4^{-D}$. Proceed successively, avoiding the finitely many lines through two previously chosen points. This is possible because finitely many lines cannot cover an open set. The resulting set $P$ has $n=8^T$ points and no three collinear. Since points lie in cell interiors, $X^{(u)}_j(p)$ reads digit positions $j+1,\dots,j+u$ of the address whenever $j+u\le D$.
+
+(a) Let $u\le h$ and $j\le T/2$, so that $j+u\le D$. Each bit $a_i$ in the window is either a free initial bit ($i\le h$) or equals $c_{i-h}$ with $i-h\le j$, a position before the window. Distinct positions give distinct sources, so the window reads $4u$ independent uniform bits and $\Hb(X^{(u)}_j)=4u$.
+
+(b) Let $j\le T/2$, so that $j+h+1\le D$. The windows at positions $j+1$ and $j+h+1$ share exactly one source: the bit $c_{j+1}$ of the first window reappears as $a_{j+h+1}$ in the second. The remaining seven bits are independent free bits. Hence $\Hb(X^{(1)}_j,X^{(1)}_{j+h})=7$ and $\Ib=4+4-7=1$.
+
+Finally $2^{15}4^{\lfloor T/2\rfloor+1+h}\le2^{17}2^{3T/2}\le8^T$ for $T\ge12$, so Theorem~\ref{thm:mutual} applies with $L=1$, $J=\lfloor T/2\rfloor$, $h_{\max}=h$, $G=\{0,\dots,J\}$ and $H=1$. It gives $n\,w(P)\le32/(1+c_2(J+1)/256)=O(1/T)$. \qed
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\subsection{Empty cells versus Fourier energy}
+Theorem~\ref{thm:grid} allows $o(m^2)$ empty cells, but not a positive proportion. The following example shows that a positive proportion of empty cells does not by itself force the Fourier energy used in Theorem~\ref{thm:fourier}, at least at the scale of the grid. Let $p$ be an odd prime, let $\mathcal Q\subset\mathbb F_p^\times$ be the set of nonzero quadratic residues, and let $\mathcal A=\{(x,x^2+r):x\in\mathbb F_p,\ r\in\mathcal Q\}\subset\mathbb F_p^2$. Then $\mathcal A$ occupies $p(p-1)/2$ of the $p^2$ cells, about half. For the uniform probability on $\mathcal A$ and $(u,v)\ne(0,0)$, the Fourier coefficient at $(u,v)$ equals
+\[
+  \frac{2}{p(p-1)}\sum_{x}e_p(ux+vx^2)\sum_{r\in\mathcal Q}e_p(vr),\qquad e_p(t)=e^{-2\pi it/p}.
+\]
+It vanishes for $v=0$. For $v\ne0$ both sums have size $O(\sqrt p)$ (Gauss sums), so every nonzero coefficient is $O(1/p)$. This matches, up to a constant, the universal lower bound $\max_{k\ne0}\abs{\widehat\rho(k)}\ge((\theta^{-1}-1)/(p^2-1))^{1/2}$ for a density $\rho$ occupying a proportion $\theta$ of the cells, which follows from Parseval. So at the scale of the grid, a positive proportion of empty cells is compatible with the smallest Fourier coefficients a density can have. Theorem~\ref{thm:fourier} applied at that single scale gives nothing for such sets, and other ideas seem to be needed to go beyond $o(m^2)$ empty cells.
+
+\subsection{Questions}
+\begin{question}
+Can the threshold $\Phi(m)=m^{3/2}(\log m)^{1/6}$ in Theorem~\ref{thm:grid} be replaced by $o(m^2)$, or even by $\varepsilon m^2$ for a small absolute $\varepsilon>0$?
+\end{question}
+
+\begin{question}
+Suppose $\Hb(X^{(L)}_j)=4L$ for all $L\le T/4$ and all $j\le T/2$, and suppose that, for every gap, at most $o(T)$ starts carry one bit of mutual information. Does $P$ contain, at some scale and location, a sub-grid satisfying the hypothesis of Corollary~\ref{cor:local}? An affirmative answer combined with Theorems~\ref{thm:grid}--\ref{thm:mutual} would cover a large class of sets, though not all sets.
+\end{question}
+
+\begin{question}
+Is there a version of Theorem~\ref{thm:fourier} that uses Fourier energy spread over many directions rather than along a single integer direction?
+\end{question}
+
+\begin{thebibliography}{99}
+
+\bibitem{Be90}
+J.~Beck, \emph{Almost collinear triples among $N$ points on the plane}, in: A Tribute to Paul Erd\H{o}s (A.~Baker, B.~Bollob\'as, A.~Hajnal, eds.), Cambridge University Press, Cambridge, 1990, pp.~39--57.
+
+\bibitem{Be02}
+J.~Beck, \emph{A variant of the Heilbronn's triangle problem: the Motzkin--Schmidt strip problem}, seminar abstract, Discrete Mathematics/Theory of Computing Seminar, Rutgers University, September 17, 2002.
+
+\bibitem{CPZ23}
+A.~Cohen, C.~Pohoata and D.~Zakharov, \emph{A new upper bound for the Heilbronn triangle problem}, preprint (2023), arXiv:2305.18253.
+
+\bibitem{CPZ25}
+A.~Cohen, C.~Pohoata and D.~Zakharov, \emph{Lower bounds for incidences}, Invent. Math. \textbf{240} (2025), 1045--1118.
+
+\bibitem{KPS81}
+J.~Koml\'os, J.~Pintz and E.~Szemer\'edi, \emph{On Heilbronn's triangle problem}, J. London Math. Soc. (2) \textbf{24} (1981), 385--396.
+
+\bibitem{KPS82}
+J.~Koml\'os, J.~Pintz and E.~Szemer\'edi, \emph{A lower bound for Heilbronn's problem}, J. London Math. Soc. (2) \textbf{25} (1982), 13--24.
+
+\bibitem{Ro51}
+K.~F.~Roth, \emph{On a problem of Heilbronn}, J. London Math. Soc. \textbf{26} (1951), 198--204.
+
+\bibitem{Ro72}
+K.~F.~Roth, \emph{On a problem of Heilbronn, II} and \emph{III}, Proc. London Math. Soc. (3) \textbf{25} (1972), 193--212 and 543--549.
+
+\bibitem{Sch72}
+W.~M.~Schmidt, \emph{On a problem of Heilbronn}, J. London Math. Soc. (2) \textbf{4} (1972), 545--550.
+
+\bibitem{St16}
+S.~Steinerberger, \emph{Well-distributed great circles on $\mathbb S^2$}, preprint (2016), arXiv:1607.03805.
+
+\bibitem{St-problems}
+S.~Steinerberger, \emph{Some open problems}, problem list, \url{https://faculty.washington.edu/steinerb/openproblems.pdf}.
+
+\end{thebibliography}
+
+\end{document}
